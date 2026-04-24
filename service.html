@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parcel on the Go - Premium Courier Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      height: 100vh;
+      width: 100%;
+    }
+
+    .dot {
+      transition: background-color 0.3s;
+    }
+
+    .dot.active {
+      background-color: black;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .heat-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .heat-navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .heat-logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0072ce;
+    }
+
+    .heat-menu-toggle {
+      display: none;
+      font-size: 30px;
+      cursor: pointer;
+      color: #0056b3;
+    }
+
+    .heat-nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .heat-nav-links li a {
+      text-decoration: none;
+      color: #0056b3;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .heat-btn {
+      padding: 6px 16px;
+      border: 2px solid #00aeef;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .heat-track {
+      background-color: #00aeef;
+      color: #fff;
+    }
+
+    .heat-nav-links a.active {
+      font-weight: bold;
+    }
+
+    .heat-sign-in {
+      background-color: transparent;
+      color: #0056b3;
+      margin-left: 5px;
+    }
+
+    .heat-track:hover {
+      background-color: #0096d6;
+    }
+
+    .heat-sign-in:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* TRACK BUTTON STYLING */
+    .heat-track-button {
+      background-color: #00BFFF;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* TRACKING BOX STYLING */
+    #heat-trackingBox {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 75%;
+      transform: translateX(-50%);
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      width: fit-content;
+    }
+
+    .heat-tracking-box-inner {
+      display: flex;
+      align-items: center;
+    }
+
+    #heat-trackingInput {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 25px 0 0 25px;
+      outline: none;
+      font-size: 14px;
+      width: 250px;
+      transition: border 0.3s, color 0.3s;
+    }
+
+    #heat-trackingBox button {
+      padding: 12px 20px;
+      background-color: #00BFFF;
+      color: white;
+      border: none;
+      border-radius: 0 25px 25px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 768px) {
+      .heat-menu-toggle {
+        display: block;
+      }
+
+      .heat-container {
+        justify-content: space-between;
+      }
+
+      .heat-nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 30px;
+        background-color: #fff;
+        width: 200px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .heat-nav-links.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .heat-nav-links li {
+        margin-bottom: 15px;
+        text-align: right;
+      }
+
+      .heat-nav-links li:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0072ce;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 30px;
+      cursor: pointer;
+      color: #0056b3;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #0056b3;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 6px 16px;
+      border: 2px solid #00aeef;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .track {
+      background-color: #00aeef;
+      color: #fff;
+    }
+
+    .nav-links a.active {
+      font-weight: bold;
+    }
+
+
+    .sign-in {
+      background-color: transparent;
+      color: #0056b3;
+      margin-left: 5px;
+    }
+
+    .track:hover {
+      background-color: #0096d6;
+    }
+
+    .sign-in:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* TRACK BUTTON STYLING */
+    .track-button {
+      background-color: #00BFFF;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* TRACKING BOX STYLING */
+    #trackingBox {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 75%;
+      transform: translateX(-50%);
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      width: fit-content;
+    }
+
+    .tracking-box-inner {
+      display: flex;
+      align-items: center;
+    }
+
+    #trackingInput {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 25px 0 0 25px;
+      outline: none;
+      font-size: 14px;
+      width: 250px;
+      transition: border 0.3s, color 0.3s;
+    }
+
+    #trackingBox button {
+      padding: 12px 20px;
+      background-color: #00BFFF;
+      color: white;
+      border: none;
+      border-radius: 0 25px 25px 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+
+    @media screen and (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .container {
+        justify-content: space-between;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 30px;
+        background-color: #fff;
+        width: 200px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .nav-links.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links li {
+        margin-bottom: 15px;
+        text-align: right;
+      }
+
+      .nav-links li:last-child {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+  <nav class="heat-navbar">
+    <div class="heat-container">
+      <div class="heat-logo">
+        <a href="index.html">
+          <img src="./Images/projectlogo.png" alt="Parcel on the Go Logo">
+        </a>
+      </div>
+
+      <div class="heat-menu-toggle" id="mobile-menu">☰</div>
+
+      <ul class="heat-nav-links" id="nav-links">
+        <li><a href="service.html">SERVICES</a></li>
+        <li><a href="cod.html">COD</a></li>
+        <li><a href="corporate.html">Corporate</a></li>
+        <li><a href="contactus.html">CONTACT US</a></li>
+        <li><button class="heat-track-button">TRACK</button></li>
+        <a href="login.php">
+          <li><button class="heat-btn heat-sign-in">Sign In</button></li>
+        </a>
+      </ul>
+    </div>
+  </nav>
+
+   <!-- Tracking Dropdown Box -->
+   <div id="heat-trackingBox">
+    <form action="tracking.php" method="get" class="heat-tracking-box-inner">
+      <input type="text" name="tracking_id" placeholder="Enter Your Tracking Number" required id="heat-trackingInput">
+      <button type="submit">Track</button>
+    </form>
+  </div>
+
+  
+
+  <div id="sliderWrapper" class="relative h-screen overflow-hidden ">
+    <div id="slider" class="transition-transform duration-700 ease-in-out">
+
+      <!-- Slide 1 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+
+<!-- Text Section -->
+<div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+  <h1 class="text-4xl font-bold text-black">Core Logistics</h1>
+          <p class="text-gray-700">
+            With over 30 years in logistics, Parcel On The Go ensures seamless deliveries across Pakistan with unmatched
+            reliability and network strength.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Cash on Delivery in 400+ cities</li>
+            <li>Next Day & 2-Day Express Options</li>
+            <li>Air Freight Cargo Consolidation</li>
+            <li>Complete 3PL & Fulfillment Services</li>
+            <li>Powered by Parcel ERP Suite</li>
+            <li>Strategic partner of Aramex & Shop & Ship</li>
+            <li>Advanced Route Optimization for Fast Deliveries</li>
+            <li>Dedicated Customer Service & Support</li>
+            <li>Secure Parcel Handling with Real-Time Scanning</li>
+            <li>Flexible Pickup Scheduling Across Pakistan</li>
+            <li>Real-Time Delivery Status & Notifications</li>
+            <li>API Integration for Seamless Order Management</li>
+            <li>Customized Logistics Plans for Every Business</li>
+            
+
+          </ul>
+          
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+
+        </div>
+        <div class="w-full md:w-3/5 h-full ">
+          <img src="./Images/service4.avif" alt="Parcel On The Go" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Smart Fulfillment</h1>
+          <p class="text-gray-700">
+            Parcel On The Go streamlines your warehouse operations with AI-powered order fulfillment for eCommerce and
+            retail.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Automated Inventory Management</li>
+            <li>Barcode-Based Stock Handling</li>
+            <li>Real-Time Order Tracking</li>
+            <li>Returns & Exchanges Made Easy</li>
+            <li>Daily Reporting Dashboard</li>
+            <li>Integrated Courier API Network</li>
+            <li>Multi-Warehouse Fulfillment Capabilities</li>
+            <li>SKU-Level Tracking & Performance Analytics</li>
+            <li>Seamless Integration with Shopify, WooCommerce & More</li>
+            <li>Smart Packing Suggestions to Reduce Costs</li>
+            <li>End-to-End Fulfillment Workflow Automation</li>
+            <li>Custom Packaging & Branding Options Available</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full bg-sky-100">
+          <img src="./Images/service5.avif" alt="Smart Fulfillment" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Nationwide Reach</h1>
+          <p class="text-gray-700">
+            Expand your business with our reach in over 400 cities—Parcel On The Go brings your products to every
+            doorstep.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Urban & Rural Coverage</li>
+            <li>Dynamic Route Optimization</li>
+            <li>Fastest Delivery Turnaround</li>
+            <li>Branchless Pickup Solutions</li>
+            <li>Local Warehousing Options</li>
+            <li>Dedicated Rider Fleet</li>
+            <li>Same-Day & Overnight Delivery in Key Cities</li>
+            <li>Coverage in Over 400+ Locations Nationwide</li>
+            <li>Cash Collection & Deposit Support for Remote Areas</li>
+            <li>Geo-Fencing Enabled Delivery Tracking</li>
+            <li>Rider Performance Monitoring System</li>
+            <li>Hub-to-Hub Intercity Network Optimization</li>
+            <li>Doorstep Services in Under-Served Regions</li>
+            <li>Mobile App for On-Ground Rider Coordination</li>
+            <li>24/7 Operational Support Across All Zones</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service6.jpg" alt="Nationwide Reach" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Real-Time Tracking</h1>
+          <p class="text-gray-700">
+            Stay updated with every step of your shipment journey using Parcel On The Go’s advanced live tracking
+            system.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Live Status Updates</li>
+            <li>SMS + Email Alerts</li>
+            <li>Customer Dashboard Access</li>
+            <li>Rider GPS Integration</li>
+            <li>Logistics Performance Insights</li>
+            <li>24/7 Tracking Support</li>
+            <li>Instant Tracking Link for Customers</li>
+            <li>Push Notifications via Mobile App</li>
+            <li>Scan-to-Track at Every Transit Point</li>
+            <li>Real-Time Proof of Delivery Uploads</li>
+            <li>Shipment Timeline View with Time Stamps</li>
+            <li>Geo-Tagged Delivery Confirmation</li>
+            <li>Custom Tracking Portal for Merchants</li>
+            <li>Auto-Update APIs for eCommerce Platforms</li>
+            <li>Issue Resolution & Escalation Tracking</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service7.avif" alt="Tracking" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">E-Commerce Integration</h1>
+          <p class="text-gray-700">
+            Connect your online store with Parcel On The Go for automated shipping, COD management, and faster delivery
+            options.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Shopify & WooCommerce Ready</li>
+            <li>Auto Label Generation</li>
+            <li>Bulk Order Import</li>
+            <li>Cash Management Tools</li>
+            <li>Dedicated API Access</li>
+            <li>Customer Rating Dashboard</li>
+            <li>Order Sync with Leading Marketplaces</li>
+            <li>Prepaid & COD Order Handling</li>
+            <li>Auto-Email Notifications to Customers</li>
+            <li>Real-Time Inventory Updates</li>
+            <li>Shipment Status Sync Back to Store</li>
+            <li>One-Click Shipment Creation</li>
+            <li>Discounted Shipping Rates for Merchants</li>
+            
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service8.avif" alt="E-Commerce" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 6 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">International Shipping</h1>
+          <p class="text-gray-700">
+            Ship globally with ease. Parcel On The Go partners with global couriers for smooth cross-border logistics.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Customs Support & Clearance</li>
+            <li>End-to-End Package Tracking</li>
+            <li>International Payment Handling</li>
+            <li>Economy & Express Options</li>
+            <li>Product Classification Support</li>
+            <li>Aramex Global Logistics Partner</li>
+            <li>Multi-Currency Billing Support</li>
+            <li>Export Documentation Assistance</li>
+            <li>Integration with DHL, FedEx & Aramex</li>
+            <li>Duty & Tax Calculation Tools</li>
+            <li>Cross-Border Regulatory Compliance</li>
+            <li>Global Delivery to 220+ Countries</li>
+            <li>Trackable Air & Sea Freight Options</li>
+            <li>Door-to-Door Delivery Service Worldwide</li>
+            <li>Special Handling for Fragile & Sensitive Goods</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full bg-purple-200">
+          <img src="./Images/service9.png" alt="International Shipping" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 7 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Enterprise Solutions</h1>
+          <p class="text-gray-700">
+            Our enterprise-grade services help big businesses manage large shipments, secure warehousing, and real-time
+            data insights.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Real-Time Shipment Tracking</li>
+            <li>Last-Mile Delivery Solutions</li>
+            <li>Cash on Delivery (COD) Management</li>
+            <li>Reverse Logistics Handling</li>
+            <li>Warehouse & Inventory Management</li>
+            <li>API Integration for E-commerce Platforms</li>
+            <li>Automated Label & Invoice Generation</li>
+            <li>Route Optimization Services</li>
+            <li>24/7 Customer Support</li>
+            <li>Fleet Management & Monitoring</li>
+            <li>Secure Package Handling</li>
+            <li>International Shipping Services</li>
+            <li>Analytics & Performance Dashboards</li>
+            <li>Flexible Pickup Scheduling</li>
+            <li>Multi-Carrier Shipping Options</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service10.avif" alt="Enterprise" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 8 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Reliable COD Services</h1>
+          <p class="text-gray-700">
+            Parcel On The Go offers trusted COD (Cash on Delivery) with real-time settlement updates and smart cash
+            reconciliation.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Automated Reconciliation Reports</li>
+            <li>Real-Time Wallet Balance Updates</li>
+            <li>Digital Proof of Delivery (ePOD)</li>
+            <li>Multi-Account Payout Management</li>
+            <li>Fraud Detection & Risk Alerts</li>
+            <li>Instant Refund Processing</li>
+            <li>Transaction History & Audit Trails</li>
+            <li>Merchant Performance Analytics</li>
+            <li>Customizable Invoice Templates</li>
+            <li>SMS & Email Payment Notifications</li>
+            <li>Tax & GST-Compliant Billing</li>
+            <li>Secure OTP-Based Verifications</li>
+
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service11.avif" alt="COD Service" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <!-- Slide 9 -->
+      <div class="slide flex flex-col md:flex-row items-stretch justify-between w-full h-screen ml-16">
+
+        <div class="w-full md:w-2/5 flex flex-col justify-center px-6 md:px-16 space-y-4">
+          <h1 class="text-4xl font-bold text-black">Why Choose Us?</h1>
+          <p class="text-gray-700">
+            From doorstep pickup to global delivery, Parcel On The Go offers you complete peace of mind with every
+            shipment.
+          </p>
+          <ul class="list-disc ml-6 text-gray-600">
+            <li>Highly Rated Customer Support</li>
+            <li>Transparent Pricing</li>
+            <li>On-Time Delivery Guarantee</li>
+            <li>Seamless Tech Experience</li>
+            <li>Secure Parcel Handling</li>
+            <li>Trusted by Thousands</li>
+            <li>Highly Rated Customer Support</li>
+            <li>Transparent Pricing</li>
+            <li>On-Time Delivery Guarantee</li>
+            <li>Seamless Tech Experience</li>
+            <li>Secure Parcel Handling</li>
+            <li>Trusted by Thousands</li>
+          </ul>
+          <a href="login.php"><button
+            class="mt-4 w-48 text-center py-2 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition">
+            OPEN AN ACCOUNT
+          </button></a>
+        </div>
+        <div class="w-full md:w-3/5 h-full">
+          <img src="./Images/service12.jpg" alt="Why Choose Parcel On The Go" class="w-full h-full object-contain" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="absolute left-6 top-1/2 transform -translate-y-1/2 flex flex-col items-center space-y-3 z-10">
+      <button id="prevBtn" class="text-xl bg-gray-200 hover:bg-gray-400 p-2 rounded-full">▲</button>
+      <div id="dots" class="flex flex-col space-y-2 mt-4"></div>
+      <button id="nextBtn" class="text-xl bg-gray-200 hover:bg-gray-400 p-2 rounded-full mt-4">▼</button>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let currentSlide = 0;
+
+    function updateSlide(index) {
+      slider.style.transform = `translateY(-${index * 100}vh)`;
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        updateSlide(index);
+      }
+    }
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot w-3 h-3 rounded-full bg-gray-400 cursor-pointer';
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    updateSlide(currentSlide);
+
+
+
+
+    // Track button functionality
+const trackBtn = document.querySelector('.heat-track-button'); // updated
+const trackBox = document.getElementById('heat-trackingBox');  // updated
+const input = document.getElementById('heat-trackingInput');   // updated
+
+trackBtn.addEventListener('click', () => {
+  trackBox.style.display = trackBox.style.display === 'block' ? 'none' : 'block';
+  resetInputStyle();
+});
+
+function checkTracking() {
+  const trackingNumber = input.value.trim();
+
+  if (trackingNumber === 'ABC123') {
+    window.location.href = 'newpage.html'; // replace with your actual page
+  } else {
+    input.style.border = '1px solid red';
+    input.style.color = 'red';
+    input.placeholder = 'Enter Your Tracking Number';
+  }
+}
+
+function resetInputStyle() {
+  input.style.border = '1px solid #ccc';
+  input.style.color = 'black';
+  input.placeholder = 'Enter Your Tracking Number';
+}
+
+// Optional duplicate toggle – only needed if you're using a separate button with ID="trackButton"
+// If you're **only** using `.heat-track-button`, remove this part.
+document.getElementById('trackButton')?.addEventListener('click', function () {
+  trackBox.style.display = trackBox.style.display === 'block' ? 'none' : 'block';
+});
+
+// Close tracking box when clicking outside
+document.addEventListener('click', function(event) {
+  const trackButton = document.querySelector('.heat-track-button'); // updated
+
+  if (
+    event.target !== trackButton &&
+    !trackButton.contains(event.target) &&
+    event.target !== trackBox &&
+    !trackBox.contains(event.target)
+  ) {
+    trackBox.style.display = 'none';
+  }
+});
+
+  </script>
+</body>
+
+</html>

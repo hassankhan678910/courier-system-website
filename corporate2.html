@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Parcel on the Go - Premium Courier Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .heat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .heat-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heat-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0072ce;
+  }
+  
+  .heat-menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #0056b3;
+  }
+  
+  .heat-nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .heat-nav-links li a {
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  
+  .heat-btn {
+    padding: 6px 16px;
+    border: 2px solid #00aeef;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .heat-track {
+    background-color: #00aeef;
+    color: #fff;
+  }
+  
+  .heat-nav-links a.active {
+    font-weight: bold;
+  }
+  
+  .heat-sign-in {
+    background-color: transparent;
+    color: #0056b3;
+    margin-left: 5px;
+  }
+  
+  .heat-track:hover {
+    background-color: #0096d6;
+  }
+  
+  .heat-sign-in:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACKING BOX STYLING */
+  #heat-trackingBox {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 75%;
+    transform: translateX(-50%);
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: fit-content;
+  }
+  
+  .heat-tracking-box-inner {
+    display: flex;
+    align-items: center;
+  }
+  
+  #heat-trackingInput {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-size: 14px;
+    width: 250px;
+    transition: border 0.3s, color 0.3s;
+  }
+  
+  #heat-trackingBox button {
+    padding: 12px 20px;
+    background-color: #00BFFF;
+    color: white;
+    border: none;
+    border-radius: 0 25px 25px 0;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .heat-menu-toggle {
+      display: block;
+    }
+  
+    .heat-container {
+      justify-content: space-between;
+    }
+  
+    .heat-nav-links {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background-color: #fff;
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  
+    .heat-nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  
+    .heat-nav-links li {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+  
+    .heat-nav-links li:last-child {
+      margin-bottom: 0;
+    }
+  }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+
+    <nav class="heat-navbar">
+        <div class="heat-container">
+          <div class="heat-logo">
+            <a href="index.html">
+              <img src="./Images/projectlogo.png" alt="Parcel on the Go Logo">
+            </a>
+          </div>
+      
+          <div class="heat-menu-toggle" id="mobile-menu">☰</div>
+      
+          <ul class="heat-nav-links" id="nav-links">
+            <li><a href="service.html">SERVICES</a></li>
+            <li><a href="cod.html">COD</a></li>
+            <li><a href="corporate.html">Corporate</a></li>
+            <li><a href="contactus.html">CONTACT US</a></li>
+            <li><button class="heat-track-button">TRACK</button></li>
+            <a href="login.php">
+              <li><button class="heat-btn heat-sign-in">Sign In</button></li>
+            </a>
+          </ul>
+        </div>
+      </nav>
+      
+    <!-- Tracking Dropdown Box -->
+    <div id="heat-trackingBox">
+      <form action="tracking.php" method="get" class="heat-tracking-box-inner">
+        <input type="text" name="tracking_id" placeholder="Enter Your Tracking Number" required id="heat-trackingInput">
+        <button type="submit">Track</button>
+      </form>
+    </div>
+
+       <!-- Breadcrumbs -->
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <nav class="text-sm text-gray-600 space-x-2">
+      <a href="index.html" class="hover:underline">Home</a>
+      <span>/</span>
+      <a href="contactus2.html" class="hover:underline">Corporate</a>
+      <span>/</span>
+      <span class="text-blue-800 font-semibold">Office Matrix</span>
+    </nav>
+  </div>
+
+      <br>
+
+ 
+  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-6">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-1/4 space-y-4 flex flex-col">
+        <a href="corporate.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-normal">
+          Corporate
+        </a>
+        <a href="corporate2.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-normal">
+          Office Matrix
+        </a>
+        <a href="corporate3.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-normal">
+          Code of Conduct
+        </a>
+      </aside>
+      
+      
+
+    <!-- Main Content -->
+    <main class="w-full md:w-3/4 space-y-8">
+
+        <!-- Page Title -->
+        <h1 class="text-3xl font-extrabold">Regional & Branch Offices</h1>
+      
+        <!-- Head Office -->
+        <section>
+          <h2 class="text-xl font-bold border-b-4 border-blue-500 inline-block mb-2">Head Office - Karachi</h2>
+          <div class="flex flex-col md:flex-row md:justify-between">
+            <div>
+              <p class="flex items-start gap-2">
+                <span class="material-icons">location_on</span>
+                <span>Plot #5, Banglore Town, Near Awami Markaz, Shahrah-e-Faisal, Karachi, Pakistan</span>
+              </p>
+            </div>
+            <div class="space-y-2 mt-4 md:mt-0">
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-PARCEL (727235)</p>
+              <p class="flex items-center gap-2"><span class="material-icons">email</span> support@parcelonthego.com</p>
+              <p class="flex items-center gap-2"><span class="material-icons">facebook</span> /parcelonthego</p>
+              <p class="flex items-center gap-2"><span class="material-icons">share</span> @parcelonthego</p>
+            </div>
+          </div>
+        </section>
+      
+        <!-- Regional Offices -->
+        <section class="bg-gray-100 p-4 rounded">
+          <h2 class="text-xl font-bold border-b-4 border-blue-500 inline-block mb-4">Regional Offices</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+      
+            <!-- Islamabad -->
+            <div>
+              <h3 class="font-bold">Islamabad</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Plot No. 2A, Zamaan Plaza, Airport Service Road, Fazal Town</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Lahore -->
+            <div>
+              <h3 class="font-bold">Lahore</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> 158S, Quaid E Azam Industrial Estate, Ghari Shahu, Lahore</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Add all other regional offices here -->
+            <!-- Rahimyar Khan -->
+            <div>
+              <h3 class="font-bold">Rahimyar Khan</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Office No 1, Upper Building BOP, Abu Dhabi Road, Rahimyar Khan</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Sargodha -->
+            <div>
+              <h3 class="font-bold">Sargodha</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shop 153, 1st Floor, University Road, Rehman Plaza, Sargodha</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Sialkot -->
+            <div>
+              <h3 class="font-bold">Sialkot</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Opp. Allama Iqbal Library, Govt. Commerce College, Kachehri Rd, Sialkot</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Sukkur -->
+            <div>
+              <h3 class="font-bold">Sukkur</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> House No C 431/2 A, Queens Road, Sukkur</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Sheikhupura -->
+            <div>
+              <h3 class="font-bold">Sheikhupura</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> UBL Bank Basement, Lahore-Sheikhupura Road, Sheikhupura</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Sahiwal -->
+            <div>
+              <h3 class="font-bold">Sahiwal</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> SuperMarket Plaza, Church Rd, Opp. Oxford University Press, Sahiwal</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Quetta -->
+            <div>
+              <h3 class="font-bold">Quetta</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shop No 1, Ahmadan Plaza, Murtaza Lane, Near Toghi Road, Quetta</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Wah -->
+            <div>
+              <h3 class="font-bold">Wah</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> 1st Floor, Beside AK Transport, Near Taxilla Underpass, Wah</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <!-- Nawabshah -->
+            <div>
+              <h3 class="font-bold">Nawabshah</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shop #04, Bismillah Shopping Mall, Camp #2 Latifabad, Nawabshah</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+          </div>
+        </section>
+      
+        <!-- Branch Offices -->
+        <section class="bg-gray-100 p-4 rounded">
+          <h2 class="text-xl font-bold border-b-4 border-blue-500 inline-block mb-4">Branch Offices</h2>
+          <div class="grid md:grid-cols-2 gap-6">
+      
+            <div>
+              <h3 class="font-bold">Abbottabad</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Office #11, Yousuf Jamal Plaza, Mansehra Road, Abbottabad</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Bahawalpur</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shop # GF-7, Bahawalpur Pace Plaza, Model Town-A, Aziz Bhatti Shaheed Road</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Bimber</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shop #6, Al-Kuwait Plaza, Main Samahni Road, Near Mirpur Chowk - Bhimber</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Chakwal</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Office 8/230, Mohallah Bhattian, Chakwal</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Dera Ghazi Khan</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Shakir Town, Near Daewoo Terminal, Dera Ghazi Khan</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Dera Ismael Khan</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Office No 37, Opp Askari Bank, Circular Road, Dera Ismael Khan</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Gujrat</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> AlJabbar Center, Opp. Faisal Hotel, GTS Chowk, Gujrat</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+            <div>
+              <h3 class="font-bold">Gujranwala</h3>
+              <p class="flex items-start gap-2"><span class="material-icons">location_on</span> Office No 5, Al Mukaram Plaza, Opp Jinnah Hospital, Model Town, Gujranwala</p>
+              <p class="flex items-center gap-2"><span class="material-icons">call</span> 021-111-727-235</p>
+            </div>
+      
+          </div>
+        </section>
+      
+      </main>
+      
+  </div>
+<br>
+  
+  <body class="min-h-screen flex flex-col">
+
+
+
+    <!-- Contact Us Section (Footer) -->
+    <section class="bg-white text-center py-16 px-4 sm:px-8 lg:px-32">
+      <h2 class="text-4xl font-bold mb-12">
+        Contact <span class="text-black">Us</span>
+        <div class="w-16 h-1 mx-auto mt-2 bg-blue-500 rounded"></div>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Address -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/address-new.png" alt="Address Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Address</h3>
+          <p class="text-sm text-gray-600">
+            Head Office - Karachi<br>
+            Plot # 5, Banglore Town, Near Awami Markaz,<br>
+            Shahrah-e-Faisal, Karachi, Pakistan
+          </p>
+        </div>
+
+        <!-- UAN -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/phone-new.png" alt="UAN Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">UAN</h3>
+          <p class="text-sm text-gray-600">021-111-Parcel_On_The_Go(258339)</p>
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/email-new.png" alt="Email Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Email</h3>
+          <p class="text-sm text-gray-600">parcel_on_the_go@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="mt-16 text-sm text-gray-500">
+        <p>All Right Reserved. Parcel On The Go.</p>
+        <div class="flex flex-wrap justify-center mt-4 space-x-4">
+          <a href="sitemap.html" class="hover:text-blue-600">Sitemap</a>
+          <a href="service.html" class="hover:text-blue-600">Services</a>
+          <a href="contactus.html" class="hover:text-blue-600">Contact Us</a>
+          <a href="corporate.html" class="hover:text-blue-600">Franchise</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Privacy Policy</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Terms and Conditions</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-6 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-xs">
+        <p>
+          <span class="text-blue-600 font-bold">
+            <img src="./Images/projectlogo.png" class="inline w-25 h-6" alt="Logo">
+            © 2025
+          </span>
+        </p>
+        <div class="flex space-x-4 mt-2 sm:mt-0">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/Meta" class="text-blue-600 hover:text-blue-800 text-xl">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" class="text-pink-500 hover:text-pink-700 text-xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <!-- Twitter -->
+          <a href="https://x.com/" class="text-blue-400 hover:text-blue-600 text-xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </body>
+
+</body>
+</html>

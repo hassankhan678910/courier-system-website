@@ -1,0 +1,762 @@
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.heat-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+}
+
+.heat-navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.heat-logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0072ce;
+}
+
+.heat-menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #0056b3;
+}
+
+.heat-nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  transition: all 0.3s ease;
+}
+
+.heat-nav-links li a {
+  text-decoration: none;
+  color: #0056b3;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.heat-btn {
+  padding: 6px 16px;
+  border: 2px solid #00aeef;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.heat-track {
+  background-color: #00aeef;
+  color: #fff;
+}
+
+.heat-nav-links a.active {
+  font-weight: bold;
+}
+
+.heat-sign-in {
+  background-color: transparent;
+  color: #0056b3;
+  margin-left: 5px;
+}
+
+.heat-track:hover {
+  background-color: #0096d6;
+}
+
+.heat-sign-in:hover {
+  background-color: #f0f0f0;
+}
+
+/* TRACK BUTTON STYLING */
+.heat-track-button {
+  background-color: #00BFFF;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* TRACK BUTTON STYLING */
+.heat-track-button {
+  background-color: #00BFFF;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* TRACKING BOX STYLING */
+/* TRACKING BOX STYLING */
+#heat-trackingBox {
+display: none;
+position: absolute;
+top: 60px;
+left: 75%;
+transform: translateX(-50%);
+background-color: #fff;
+padding: 10px;
+border-radius: 25px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+z-index: 1000;
+width: fit-content;
+}
+
+/* Inline form with round appearance */
+.heat-tracking-box-inner {
+display: flex;
+align-items: center;
+overflow: hidden;
+background-color: #f5f5f5;
+border-radius: 30px;
+}
+
+/* Input field */
+#heat-trackingInput {
+padding: 12px 20px;
+border: none;
+border-radius: 30px 0 0 30px;
+outline: none;
+font-size: 14px;
+width: 250px;
+background-color: transparent;
+}
+
+/* Button style like image 1 */
+#heat-trackingBox button {
+padding: 12px 20px;
+background-color: #00BFFF;
+color: white;
+border: none;
+border-radius: 0 30px 30px 0;
+font-weight: bold;
+cursor: pointer;
+font-size: 14px;
+}
+@media screen and (max-width: 768px) {
+  .heat-menu-toggle {
+    display: block;
+  }
+
+  .heat-container {
+    justify-content: space-between;
+  }
+
+  .heat-nav-links {
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 30px;
+    background-color: #fff;
+    width: 200px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .heat-nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .heat-nav-links li {
+    margin-bottom: 15px;
+    text-align: right;
+  }
+
+  .heat-nav-links li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #fff;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0072ce;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #0056b3;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #0056b3;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.btn {
+  padding: 6px 16px;
+  border: 2px solid #00aeef;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.track {
+  background-color: #00aeef;
+  color: #fff;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+}
+
+
+.sign-in {
+  background-color: transparent;
+  color: #0056b3;
+  margin-left: 5px;
+}
+
+.track:hover {
+  background-color: #0096d6;
+}
+
+.sign-in:hover {
+  background-color: #f0f0f0;
+}
+
+/* TRACK BUTTON STYLING */
+.track-button {
+  background-color: #00BFFF;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* TRACKING BOX STYLING */
+#trackingBox {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 75%;
+  transform: translateX(-50%);
+  background-color: #f8f8f8;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: fit-content;
+}
+
+.tracking-box-inner {
+  display: flex;
+  align-items: center;
+}
+
+#trackingInput {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 25px 0 0 25px;
+  outline: none;
+  font-size: 14px;
+  width: 250px;
+  transition: border 0.3s, color 0.3s;
+}
+
+#trackingBox button {
+  padding: 12px 20px;
+  background-color: #00BFFF;
+  color: white;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .container {
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 30px;
+    background-color: #fff;
+    width: 200px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    margin-bottom: 15px;
+    text-align: right;
+  }
+
+  .nav-links li:last-child {
+    margin-bottom: 0;
+  }
+}
+    /* Contact Page Styles */
+    .contact-main {
+      background-color: #f5f5f5;
+      color: #000000;
+      line-height: 1.6;
+      font-size: 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 40px 0;
+      flex: 1;
+    }
+    
+    .contact-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    .contact-header {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: bolder;
+      font-size: xx-large;
+      color: #000000;
+    }
+    
+    h1, h2, h3 {
+      margin-bottom: 15px;
+      color: #0056b3;
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: #0056b3;
+    }
+    
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 25px;
+    }
+    
+    h3 {
+      font-size: 1.3rem;
+    }
+    
+    /* Contact Info Section */
+    .contact-info-section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+    
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    .contact-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    
+    .contact-icon {
+      background: #e6f0ff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0056b3;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .contact-info-text h3 {
+      margin-bottom: 8px;
+    }
+    
+    .contact-info-text p {
+      color: #555;
+      line-height: 1.5;
+    }
+    
+    /* Offices Section - Old Style */
+    .domestic-offices-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 25px;
+    }
+    
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .office {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+      margin-bottom: 15px;
+      border-left: 4px solid #0056b3;
+    }
+    
+    .office h3 {
+      color: #0056b3;
+      margin-bottom: 10px;
+    }
+    
+    .office p {
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: #0056b3;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .nav-links li {
+        margin: 10px 0;
+      }
+      
+      #trackingBox {
+        top: 150px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      h3 {
+        font-size: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .tracking-box-inner {
+        flex-direction: column;
+      }
+      
+      #trackingBox input {
+        width: 100%;
+      }
+      
+      .contact-info-grid,
+      .offices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .heat-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+    
+    .heat-navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .heat-logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0072ce;
+    }
+    
+    .heat-menu-toggle {
+      display: none;
+      font-size: 30px;
+      cursor: pointer;
+      color: #0056b3;
+    }
+    
+    .heat-nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: all 0.3s ease;
+    }
+    
+    .heat-nav-links li a {
+      text-decoration: none;
+      color: #0056b3;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    
+    .heat-btn {
+      padding: 6px 16px;
+      border: 2px solid #00aeef;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    
+    .heat-track {
+      background-color: #00aeef;
+      color: #fff;
+    }
+    
+    .heat-nav-links a.active {
+      font-weight: bold;
+    }
+    
+    .heat-sign-in {
+      background-color: transparent;
+      color: #0056b3;
+      margin-left: 5px;
+    }
+    
+    .heat-track:hover {
+      background-color: #0096d6;
+    }
+    
+    .heat-sign-in:hover {
+      background-color: #f0f0f0;
+    }
+    
+    /* TRACK BUTTON STYLING */
+    .heat-track-button {
+      background-color: #00BFFF;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    /* TRACKING BOX STYLING */
+    /* TRACKING BOX STYLING */
+  #heat-trackingBox {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 75%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: fit-content;
+  }
+  
+  /* Inline form with round appearance */
+  .heat-tracking-box-inner {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    border-radius: 30px;
+  }
+  
+  /* Input field */
+  #heat-trackingInput {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+    font-size: 14px;
+    width: 250px;
+    background-color: transparent;
+  }
+  
+  /* Button style like image 1 */
+  #heat-trackingBox button {
+    padding: 12px 20px;
+    background-color: #00BFFF;
+    color: white;
+    border: none;
+    border-radius: 0 30px 30px 0;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+    
+    @media screen and (max-width: 768px) {
+      .heat-menu-toggle {
+        display: block;
+      }
+    
+      .heat-container {
+        justify-content: space-between;
+      }
+    
+      .heat-nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 30px;
+        background-color: #fff;
+        width: 200px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+    
+      .heat-nav-links.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+    
+      .heat-nav-links li {
+        margin-bottom: 15px;
+        text-align: right;
+      }
+    
+      .heat-nav-links li:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+  
+  
+    
+    
+  
+    

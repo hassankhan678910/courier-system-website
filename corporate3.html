@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parcel on the Go - Premium Courier Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .heat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .heat-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heat-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0072ce;
+  }
+  
+  .heat-menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #0056b3;
+  }
+  
+  .heat-nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .heat-nav-links li a {
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  
+  .heat-btn {
+    padding: 6px 16px;
+    border: 2px solid #00aeef;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .heat-track {
+    background-color: #00aeef;
+    color: #fff;
+  }
+  
+  .heat-nav-links a.active {
+    font-weight: bold;
+  }
+  
+  .heat-sign-in {
+    background-color: transparent;
+    color: #0056b3;
+    margin-left: 5px;
+  }
+  
+  .heat-track:hover {
+    background-color: #0096d6;
+  }
+  
+  .heat-sign-in:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACKING BOX STYLING */
+  #heat-trackingBox {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 75%;
+    transform: translateX(-50%);
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    width: fit-content;
+  }
+  
+  .heat-tracking-box-inner {
+    display: flex;
+    align-items: center;
+  }
+  
+  #heat-trackingInput {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-size: 14px;
+    width: 250px;
+    transition: border 0.3s, color 0.3s;
+  }
+  
+  #heat-trackingBox button {
+    padding: 12px 20px;
+    background-color: #00BFFF;
+    color: white;
+    border: none;
+    border-radius: 0 25px 25px 0;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .heat-menu-toggle {
+      display: block;
+    }
+  
+    .heat-container {
+      justify-content: space-between;
+    }
+  
+    .heat-nav-links {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background-color: #fff;
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  
+    .heat-nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  
+    .heat-nav-links li {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+  
+    .heat-nav-links li:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+
+  </style>
+</head>
+<body class="bg-white font-sans text-gray-800">
+
+    <nav class="heat-navbar">
+        <div class="heat-container">
+          <div class="heat-logo">
+            <a href="index.html">
+              <img src="./Images/projectlogo.png" alt="Parcel on the Go Logo">
+            </a>
+          </div>
+      
+          <div class="heat-menu-toggle" id="mobile-menu">☰</div>
+      
+          <ul class="heat-nav-links" id="nav-links">
+            <li><a href="service.html">SERVICES</a></li>
+            <li><a href="cod.html">COD</a></li>
+            <li><a href="corporate.html">Corporate</a></li>
+            <li><a href="contactus.html">CONTACT US</a></li>
+            <li><button class="heat-track-button">TRACK</button></li>
+            <a href="login.php">
+              <li><button class="heat-btn heat-sign-in">Sign In</button></li>
+            </a>
+          </ul>
+        </div>
+      </nav>
+      
+    <!-- Tracking Dropdown Box -->
+    <div id="heat-trackingBox">
+      <form action="tracking.php" method="get" class="heat-tracking-box-inner">
+        <input type="text" name="tracking_id" placeholder="Enter Your Tracking Number" required id="heat-trackingInput">
+        <button type="submit">Track</button>
+      </form>
+    </div>
+
+       <!-- Breadcrumbs -->
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <nav class="text-sm text-gray-600 space-x-2">
+      <a href="index.html" class="hover:underline">Home</a>
+      <span>/</span>
+      <a href="contactus3.html" class="hover:underline">Corporate</a>
+      <span>/</span>
+      <span class="text-blue-800 font-semibold">Code of Conduct</span>
+    </nav>
+  </div>
+
+     <br> 
+
+  
+
+     <div class="flex flex-col lg:flex-row px-6 lg:px-20 gap-10">
+
+        <!-- Left Sidebar -->
+        <aside class="w-full md:w-1/4 space-y-4 flex flex-col">
+          <a href="corporate.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+            Corporate
+          </a>
+          <a href="corporate2.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+            OfficeMatrix
+          </a>
+          <a href="corporate3.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+            Code of Conduct
+          </a>
+        </aside>
+      
+        <!-- Main Content -->
+        <div class="w-full lg:w-3/4">
+          <h1 class="text-4xl font-bold mb-2">Code of Conduct</h1>
+          <div class="h-1 w-20 bg-blue-500 mb-4"></div>
+      
+          <p class="text-blue-700 italic mb-4">“Guiding you to make the right decisions.”</p>
+          <p class="mb-6">At Parcel On The Go, our Code of Conduct represents a shared framework of professional responsibility. It reinforces our core values and holds every employee accountable for maintaining the highest standards of ethics, safety, and professionalism.</p>
+      
+          <!-- Sections -->
+          <div class="space-y-6">
+            <div>
+              <h2 class="font-bold text-lg mb-2">Compliance with Rules and Regulations</h2>
+              <p>All employees must comply with the organization’s rules and regulations. Every action should be within defined policies and any violation should be reported to the relevant Manager, Head of HR, or via the Whistleblowing Policy found in the Employee Handbook.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Safe, Secure, and Healthy Working Conditions</h2>
+              <p>Parcel On The Go is committed to maintaining safe and healthy working conditions at all locations. Safety is a shared responsibility, and every employee must follow relevant health and safety protocols at all times.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Anti-bribery and Corruption</h2>
+              <p>We strictly prohibit bribery, commissions, kickbacks, and any form of unethical influence. All employees and representatives must conduct business transparently, honestly, and in line with company policies.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Business Gifts and Entertainment</h2>
+              <p>While modest hospitality may be acceptable for business development, Parcel On The Go prohibits the exchange of gifts or entertainment that may create a conflict of interest. Please refer to the company’s Gift and Entertainment Policy in the Employee Handbook.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Equality and Fair Treatment</h2>
+              <p>We promote an inclusive and respectful workplace. Discrimination, harassment, or bias of any kind will not be tolerated. All employees are expected to follow the equality and anti-harassment guidelines detailed in our HR Manual.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Use of Company Assets and Information</h2>
+              <p>Employees must protect company assets—both physical and digital. This includes logos, laptops, uniforms, IDs, and all confidential information. Handle all property responsibly and ensure company data is secure and private.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Conflict of Interest</h2>
+              <p>Employees must avoid situations where personal interests conflict with company responsibilities. Any potential conflict should be disclosed. Willful violations of this policy may result in disciplinary action.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Social Media & Online Behavior</h2>
+              <p>Parcel On The Go encourages responsible social media usage. Sharing confidential information, posting defamatory content, or using company logos without authorization is strictly prohibited.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Attendance & Punctuality</h2>
+              <p>Employees are expected to be present and punctual according to their department's schedule. Consistent lateness or absenteeism may result in corrective action.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Uniform & Professional Presentation</h2>
+              <p>Proper dress and personal hygiene reflect the company's standards. Uniforms, ID badges, and professional behavior are mandatory. Abusive language, smoking, or use of intoxicants on premises is strictly prohibited.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Zero Tolerance for Harassment</h2>
+              <p>We maintain a zero-tolerance policy toward harassment of any kind—verbal, physical, visual, or digital. All concerns must be reported immediately to HR or through the whistleblowing channels.</p>
+            </div>
+      
+            <div>
+              <h2 class="font-bold text-lg mb-2">Conclusion</h2>
+              <p>Parcel On The Go is committed to a safe, fair, and inclusive environment. Violations of the Code of Conduct may result in disciplinary action, including:</p>
+              <ul class="list-disc pl-6 mt-2 space-y-1">
+                <li>Verbal or written warnings</li>
+                <li>Termination of employment or services</li>
+                <li>Financial penalties</li>
+                <li>Reporting to regulatory bodies</li>
+                <li>Legal action or lawsuits</li>
+              </ul>
+              <p class="mt-4">The severity of the action depends on the nature, intent, and potential impact of the violation. For full guidelines, please refer to the Employee Handbook.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+
+  
+  <br>
+
+
+  <body class="min-h-screen flex flex-col">
+
+
+
+    <!-- Contact Us Section (Footer) -->
+    <section class="bg-white text-center py-16 px-4 sm:px-8 lg:px-32">
+      <h2 class="text-4xl font-bold mb-12">
+        Contact <span class="text-black">Us</span>
+        <div class="w-16 h-1 mx-auto mt-2 bg-blue-500 rounded"></div>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Address -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/address-new.png" alt="Address Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Address</h3>
+          <p class="text-sm text-gray-600">
+            Head Office - Karachi<br>
+            Plot # 5, Banglore Town, Near Awami Markaz,<br>
+            Shahrah-e-Faisal, Karachi, Pakistan
+          </p>
+        </div>
+
+        <!-- UAN -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/phone-new.png" alt="UAN Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">UAN</h3>
+          <p class="text-sm text-gray-600">021-111-Parcel_On_The_Go(258339)</p>
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/email-new.png" alt="Email Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Email</h3>
+          <p class="text-sm text-gray-600">parcel_on_the_go@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="mt-16 text-sm text-gray-500">
+        <p>All Right Reserved. Parcel On The Go.</p>
+        <div class="flex flex-wrap justify-center mt-4 space-x-4">
+          <a href="sitemap.html" class="hover:text-blue-600">Sitemap</a>
+          <a href="service.html" class="hover:text-blue-600">Services</a>
+          <a href="contactus.html" class="hover:text-blue-600">Contact Us</a>
+          <a href="corporate.html" class="hover:text-blue-600">Franchise</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Privacy Policy</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Terms and Conditions</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-6 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-xs">
+        <p>
+          <span class="text-blue-600 font-bold">
+            <img src="./Images/projectlogo.png" class="inline w-25 h-6" alt="Logo">
+            © 2025
+          </span>
+        </p>
+        <div class="flex space-x-4 mt-2 sm:mt-0">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/Meta" class="text-blue-600 hover:text-blue-800 text-xl">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" class="text-pink-500 hover:text-pink-700 text-xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <!-- Twitter -->
+          <a href="https://x.com/" class="text-blue-400 hover:text-blue-600 text-xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </body>
+</body>
+</html>

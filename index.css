@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .heat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .heat-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heat-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0072ce;
+  }
+  
+  .heat-menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #0056b3;
+  }
+  
+  .heat-nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .heat-nav-links li a {
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  
+  .heat-btn {
+    padding: 6px 16px;
+    border: 2px solid #00aeef;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .heat-track {
+    background-color: #00aeef;
+    color: #fff;
+  }
+  
+  .heat-nav-links a.active {
+    font-weight: bold;
+  }
+  
+  .heat-sign-in {
+    background-color: transparent;
+    color: #0056b3;
+    margin-left: 5px;
+  }
+  
+  .heat-track:hover {
+    background-color: #0096d6;
+  }
+  
+  .heat-sign-in:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACKING BOX STYLING */
+  /* TRACKING BOX STYLING */
+#heat-trackingBox {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 75%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: fit-content;
+}
+
+/* Inline form with round appearance */
+.heat-tracking-box-inner {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  border-radius: 30px;
+}
+
+/* Input field */
+#heat-trackingInput {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px 0 0 30px;
+  outline: none;
+  font-size: 14px;
+  width: 250px;
+  background-color: transparent;
+}
+
+/* Button style like image 1 */
+#heat-trackingBox button {
+  padding: 12px 20px;
+  background-color: #00BFFF;
+  color: white;
+  border: none;
+  border-radius: 0 30px 30px 0;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+  
+  @media screen and (max-width: 768px) {
+    .heat-menu-toggle {
+      display: block;
+    }
+  
+    .heat-container {
+      justify-content: space-between;
+    }
+  
+    .heat-nav-links {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background-color: #fff;
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  
+    .heat-nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  
+    .heat-nav-links li {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+  
+    .heat-nav-links li:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+
+
+  
+  
+
+  

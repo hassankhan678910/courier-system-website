@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel on the Go - Premium Courier Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  integrity="sha512-m7U3snSbP9f9HHi8QbUo9nIQ9C5zFDC5wBntTLlj9z6VmtVUM9MfVeMG5AbOdZ+Ne0FJG5xybim1sXw1uX1JKg=="
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+  <style>
+    
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  .heat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .heat-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heat-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0072ce;
+  }
+  
+  .heat-menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #0056b3;
+  }
+  
+  .heat-nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .heat-nav-links li a {
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  
+  .heat-btn {
+    padding: 6px 16px;
+    border: 2px solid #00aeef;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .heat-track {
+    background-color: #00aeef;
+    color: #fff;
+  }
+  
+  .heat-nav-links a.active {
+    font-weight: bold;
+  }
+  
+  .heat-sign-in {
+    background-color: transparent;
+    color: #0056b3;
+    margin-left: 5px;
+  }
+  
+  .heat-track:hover {
+    background-color: #0096d6;
+  }
+  
+  .heat-sign-in:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACKING BOX STYLING */
+  /* TRACKING BOX STYLING */
+#heat-trackingBox {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 75%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: fit-content;
+}
+
+/* Inline form with round appearance */
+.heat-tracking-box-inner {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  border-radius: 30px;
+}
+
+/* Input field */
+#heat-trackingInput {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px 0 0 30px;
+  outline: none;
+  font-size: 14px;
+  width: 250px;
+  background-color: transparent;
+}
+
+/* Button style like image 1 */
+#heat-trackingBox button {
+  padding: 12px 20px;
+  background-color: #00BFFF;
+  color: white;
+  border: none;
+  border-radius: 0 30px 30px 0;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+  
+  @media screen and (max-width: 768px) {
+    .heat-menu-toggle {
+      display: block;
+    }
+  
+    .heat-container {
+      justify-content: space-between;
+    }
+  
+    .heat-nav-links {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background-color: #fff;
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  
+    .heat-nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  
+    .heat-nav-links li {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+  
+    .heat-nav-links li:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .heat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .heat-navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .heat-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0072ce;
+  }
+  
+  .heat-menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #0056b3;
+  }
+  
+  .heat-nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    transition: all 0.3s ease;
+  }
+  
+  .heat-nav-links li a {
+    text-decoration: none;
+    color: #0056b3;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  
+  .heat-btn {
+    padding: 6px 16px;
+    border: 2px solid #00aeef;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+  
+  .heat-track {
+    background-color: #00aeef;
+    color: #fff;
+  }
+  
+  .heat-nav-links a.active {
+    font-weight: bold;
+  }
+  
+  .heat-sign-in {
+    background-color: transparent;
+    color: #0056b3;
+    margin-left: 5px;
+  }
+  
+  .heat-track:hover {
+    background-color: #0096d6;
+  }
+  
+  .heat-sign-in:hover {
+    background-color: #f0f0f0;
+  }
+  
+  /* TRACK BUTTON STYLING */
+  .heat-track-button {
+    background-color: #00BFFF;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  /* TRACKING BOX STYLING */
+  /* TRACKING BOX STYLING */
+#heat-trackingBox {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 75%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: fit-content;
+}
+
+/* Inline form with round appearance */
+.heat-tracking-box-inner {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f5f5f5;
+  border-radius: 30px;
+}
+
+/* Input field */
+#heat-trackingInput {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px 0 0 30px;
+  outline: none;
+  font-size: 14px;
+  width: 250px;
+  background-color: transparent;
+}
+
+/* Button style like image 1 */
+#heat-trackingBox button {
+  padding: 12px 20px;
+  background-color: #00BFFF;
+  color: white;
+  border: none;
+  border-radius: 0 30px 30px 0;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+  
+  @media screen and (max-width: 768px) {
+    .heat-menu-toggle {
+      display: block;
+    }
+  
+    .heat-container {
+      justify-content: space-between;
+    }
+  
+    .heat-nav-links {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 30px;
+      background-color: #fff;
+      width: 200px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+  
+    .heat-nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  
+    .heat-nav-links li {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+  
+    .heat-nav-links li:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+
+
+  
+  
+
+  
+  
+
+  </style>
+</head>
+<body class="bg-white text-black font-sans">
+
+
+  <nav class="heat-navbar">
+    <div class="heat-container">
+      <div class="heat-logo">
+        <a href="index.html">
+          <img src="./Images/projectlogo.png" alt="Parcel on the Go Logo">
+        </a>
+      </div>
+  
+      <div class="heat-menu-toggle" id="mobile-menu">☰</div>
+  
+      <ul class="heat-nav-links" id="nav-links">
+        <li><a href="service.html">SERVICES</a></li>
+        <li><a href="cod.html">COD</a></li>
+        <li><a href="corporate.html">Corporate</a></li>
+        <li><a href="contactus.html">CONTACT US</a></li>
+        <li><button class="heat-track-button">TRACK</button></li>
+        <a href="login.php">
+          <li><button class="heat-btn heat-sign-in">Sign In</button></li>
+        </a>
+      </ul>
+    </div>
+  </nav>
+  
+   <!-- Tracking Dropdown Box -->
+   <div id="heat-trackingBox">
+    <form action="tracking.php" method="get" class="heat-tracking-box-inner">
+      <input type="text" name="tracking_id" placeholder="Enter Your Tracking Number" required id="heat-trackingInput">
+      <button type="submit">Track</button>
+    </form>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <nav class="text-sm text-gray-600 space-x-2">
+      <a href="index.html" class="hover:underline">Home</a>
+      <span>/</span>
+      <a href="contactus.html" class="hover:underline">Corporate</a>
+      <span>/</span>
+      <span class="text-blue-800 font-semibold">Company Profile</span>
+    </nav>
+  </div>
+
+  <!-- Main Layout -->
+  <section class="max-w-7xl mx-auto px-4 pb-16 flex flex-col md:flex-row gap-10">
+
+    <!-- Sidebar -->
+    <aside class="w-full md:w-1/4 space-y-4 flex flex-col">
+      <a href="corporate.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+        Corporate
+      </a>
+      <a href="corporate2.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+        OfficeMatrix
+      </a>
+      <a href="corporate3.html" class="border border-gray-300 text-black py-3 px-4 rounded hover:bg-gray-100 text-left font-semibold">
+        Code of Conduct
+      </a>
+    </aside>
+    
+
+    <!-- Content -->
+    <div class="w-full md:w-3/4">
+      <h1 class="text-3xl font-bold mb-2">Company Profile</h1>
+      <div class="w-20 h-1 bg-blue-500 mb-6"></div>
+    
+      <img src="./Images/cop.jpeg" alt="Company Banner" class="w-full h-auto rounded mb-6" />
+    
+      <p class="mb-4">
+        Parcel On The Go was established as a private limited company in Pakistan on 12th December 2005 with a primary focus on providing reliable domestic cargo and parcel delivery services.
+      </p>
+    
+      <p class="mb-4">
+        In 2011, the company expanded its operations to meet the growing needs of the E-commerce industry, launching nationwide delivery services with Pakistan’s first Cash-On-Delivery (COD) shipment under the "Parcel On The Go" brand. We are proud to be among the few dedicated E-commerce logistics providers offering end-to-end solutions—from first-mile pickup to last-mile delivery.
+      </p>
+    
+      <p class="mb-4">
+        As a tech-driven and efficiency-focused organization, Parcel On The Go leverages smart systems and machine learning to analyze logistics data, allowing us to build a dynamic, scalable delivery network across Pakistan. These insights empower us to continuously enhance service quality and explore new revenue opportunities.
+      </p>
+    
+      <p class="mb-4">
+        Our logistics network spans across all major cities and regions of Pakistan, ensuring timely and secure deliveries, even in remote areas. With strategically located hubs and warehouses, we guarantee quick transit times and real-time tracking for all shipments.
+      </p>
+    
+      <p class="mb-4">
+        Customer satisfaction is at the heart of everything we do. Our support team is trained to resolve queries efficiently while ensuring a smooth delivery experience for both merchants and their customers.
+      </p>
+    
+      <p class="mb-4">
+        We continuously invest in technology and infrastructure to stay ahead of the curve. Our proprietary logistics software provides seamless API integrations, warehouse management, and order tracking features to our clients.
+      </p>
+    
+      <p class="mb-4">
+        Parcel On The Go believes in empowering small and medium-sized enterprises (SMEs) by giving them access to professional logistics services that help them scale their businesses without worrying about delivery operations.
+      </p>
+    
+      <p class="mb-4">
+        Sustainability is also a key part of our mission. We are working toward eco-friendly logistics practices, including route optimization to reduce fuel usage and exploring low-emission delivery vehicles.
+      </p>
+    
+      <p>
+        With a vision to be Pakistan’s most trusted delivery partner, Parcel On The Go remains committed to innovation, reliability, and excellence in every parcel we deliver.
+      </p>
+    </div>
+    
+
+  </section>
+
+  
+
+
+  <body class="min-h-screen flex flex-col">
+
+
+
+    <!-- Contact Us Section (Footer) -->
+    <section class="bg-white text-center py-16 px-4 sm:px-8 lg:px-32">
+      <h2 class="text-4xl font-bold mb-12">
+        Contact <span class="text-black">Us</span>
+        <div class="w-16 h-1 mx-auto mt-2 bg-blue-500 rounded"></div>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Address -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/address-new.png" alt="Address Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Address</h3>
+          <p class="text-sm text-gray-600">
+            Head Office - Karachi<br>
+            Plot # 5, Banglore Town, Near Awami Markaz,<br>
+            Shahrah-e-Faisal, Karachi, Pakistan
+          </p>
+        </div>
+
+        <!-- UAN -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/phone-new.png" alt="UAN Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">UAN</h3>
+          <p class="text-sm text-gray-600">021-111-Parcel_On_The_Go(258339)</p>
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col items-center">
+          <img src="./Images/email-new.png" alt="Email Icon" class="w-12 h-25 mb-4">
+          <h3 class="text-lg font-semibold mb-2">Email</h3>
+          <p class="text-sm text-gray-600">parcel_on_the_go@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="mt-16 text-sm text-gray-500">
+        <p>All Right Reserved. Parcel On The Go.</p>
+        <div class="flex flex-wrap justify-center mt-4 space-x-4">
+          <a href="sitemap.html" class="hover:text-blue-600">Sitemap</a>
+          <a href="service.html" class="hover:text-blue-600">Services</a>
+          <a href="contactus.html" class="hover:text-blue-600">Contact Us</a>
+          <a href="corporate.html" class="hover:text-blue-600">Franchise</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Privacy Policy</a>
+          <a href="corporate3.html" class="hover:text-blue-600">Terms and Conditions</a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-6 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-xs">
+        <p>
+          <span class="text-blue-600 font-bold">
+            <img src="./Images/projectlogo.png" class="inline w-25 h-6" alt="Logo">
+            © 2025
+          </span>
+        </p>
+        <div class="flex space-x-4 mt-2 sm:mt-0">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/Meta" class="text-blue-600 hover:text-blue-800 text-xl">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" class="text-pink-500 hover:text-pink-700 text-xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <!-- Twitter -->
+          <a href="https://x.com/" class="text-blue-400 hover:text-blue-600 text-xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </body>
+
+  <script src="corporate.js">
+
+  </script>
+
+
+</body>
+</html>
